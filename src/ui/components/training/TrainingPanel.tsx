@@ -44,7 +44,7 @@ export function TrainingPanel({ onModelReady }: Props) {
     }
   }, [training.serializedModel, onModelReady]);
 
-  const hasStarted = training.status !== 'idle';
+  const configLocked = training.status !== 'idle';
   const latestSnapshot = training.snapshots[training.snapshots.length - 1];
 
   return (
@@ -53,12 +53,12 @@ export function TrainingPanel({ onModelReady }: Props) {
         <ModelConfigPanel
           config={training.config}
           onChange={training.setConfig}
-          disabled={hasStarted}
+          disabled={configLocked}
         />
         <CorpusEditor
           corpus={corpus}
           onChange={setCorpus}
-          disabled={hasStarted}
+          disabled={configLocked}
         />
         <TrainingControls
           status={training.status}
@@ -68,7 +68,7 @@ export function TrainingPanel({ onModelReady }: Props) {
           onReset={training.reset}
           onExport={handleExport}
           learningRate={latestSnapshot?.learningRate ?? 0.001}
-          onLearningRateChange={() => {}}
+          onLearningRateChange={training.setLearningRate}
           currentStep={latestSnapshot?.step ?? 0}
           currentLoss={latestSnapshot?.loss ?? null}
         />

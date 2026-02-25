@@ -105,12 +105,13 @@ export type TrainerCommand =
   | { type: 'pause' }
   | { type: 'reset' }
   | { type: 'getWeights' }
-  | { type: 'setConfig'; config: ModelConfig };
+  | { type: 'setConfig'; config: ModelConfig }
+  | { type: 'setLearningRate'; lr: number };
 
 export type TrainerEvent =
   | { type: 'snapshot'; data: TrainingSnapshot }
   | { type: 'weights'; data: SerializedModel }
-  | { type: 'status'; status: 'training' | 'paused' | 'idle' | 'done' }
+  | { type: 'status'; status: 'training' | 'paused' | 'idle' | 'ready' | 'done' }
   | { type: 'error'; message: string };
 
 export interface SerializedModel {

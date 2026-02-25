@@ -293,6 +293,11 @@ export class Trainer {
     return this.optimizer.getLearningRate();
   }
 
+  /** Set the learning rate on the optimizer. */
+  setLearningRate(lr: number): void {
+    this.optimizer.setLearningRate(lr);
+  }
+
   /**
    * Prepare a training batch by sampling a random window from the corpus.
    *

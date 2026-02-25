@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface Props {
-  status: 'idle' | 'training' | 'paused' | 'done';
+  status: 'idle' | 'ready' | 'training' | 'paused' | 'done';
   onInit: () => void;
   onStart: () => void;
   onPause: () => void;
@@ -42,10 +42,12 @@ export function TrainingControls({
   currentLoss,
 }: Props) {
   const isIdle = status === 'idle';
+  const isReady = status === 'ready';
   const isTraining = status === 'training';
   const isPaused = status === 'paused';
   const isDone = status === 'done';
-  const hasStarted = !isIdle;
+  const canStart = isReady || isPaused;
+  const canReset = !isIdle;
 
   return (
     <div className="card">
@@ -58,9 +60,9 @@ export function TrainingControls({
             Initialize
           </button>
         )}
-        {(isPaused || (hasStarted && !isTraining && !isDone)) && !isIdle && (
+        {canStart && (
           <button className="btn btn-primary" onClick={onStart}>
-            Start
+            {isPaused ? 'Resume' : 'Start Training'}
           </button>
         )}
         {isTraining && (
@@ -68,7 +70,7 @@ export function TrainingControls({
             Pause
           </button>
         )}
-        {hasStarted && (
+        {canReset && (
           <button className="btn btn-danger" onClick={onReset}>
             Reset
           </button>
@@ -94,6 +96,7 @@ export function TrainingControls({
           value={lrToSlider(learningRate)}
           onChange={(e) => onLearningRateChange(sliderToLr(parseFloat(e.target.value)))}
           disabled={isIdle}
+          style={{ width: '100%' }}
         />
         <div className="flex justify-between text-xs text-muted" style={{ marginTop: '0.15rem' }}>
           <span>{LR_MIN}</span>

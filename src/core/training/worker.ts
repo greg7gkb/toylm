@@ -104,7 +104,7 @@ self.onmessage = (e: MessageEvent<TrainerCommand>): void => {
       config = cmd.config;
       trainer = new Trainer(corpus, config);
       running = false;
-      postEvent({ type: 'status', status: 'idle' });
+      postEvent({ type: 'status', status: 'ready' });
       break;
 
     case 'start':
@@ -148,6 +148,12 @@ self.onmessage = (e: MessageEvent<TrainerCommand>): void => {
 
     case 'setConfig':
       config = cmd.config;
+      break;
+
+    case 'setLearningRate':
+      if (trainer) {
+        trainer.setLearningRate(cmd.lr);
+      }
       break;
   }
 };

@@ -3,7 +3,7 @@ import { ModelConfig, DEFAULT_CONFIG } from '../../core/model/config';
 import { TrainerCommand, TrainerEvent, TrainingSnapshot, SerializedModel } from '../../core/types';
 
 export interface TrainingState {
-  status: 'idle' | 'training' | 'paused' | 'done';
+  status: 'idle' | 'ready' | 'training' | 'paused' | 'done';
   snapshots: TrainingSnapshot[];
   config: ModelConfig;
   error: string | null;
@@ -63,13 +63,17 @@ export function useTraining() {
   const start = useCallback(() => sendCommand({ type: 'start' }), [sendCommand]);
   const pause = useCallback(() => sendCommand({ type: 'pause' }), [sendCommand]);
   const reset = useCallback(() => {
-    setState(prev => ({ ...prev, snapshots: [], error: null }));
+    setState(prev => ({ ...prev, status: 'idle', snapshots: [], error: null }));
     sendCommand({ type: 'reset' });
   }, [sendCommand]);
   const getWeights = useCallback(() => sendCommand({ type: 'getWeights' }), [sendCommand]);
   const setConfig = useCallback((config: ModelConfig) => {
     setState(prev => ({ ...prev, config }));
     sendCommand({ type: 'setConfig', config });
+  }, [sendCommand]);
+
+  const setLearningRate = useCallback((lr: number) => {
+    sendCommand({ type: 'setLearningRate', lr });
   }, [sendCommand]);
 
   return {
@@ -81,5 +85,6 @@ export function useTraining() {
     reset,
     getWeights,
     setConfig,
+    setLearningRate,
   };
 }
